@@ -13,6 +13,7 @@ body:
     attributes:
       label: 対象ゲーム
       options:
+        - 余白びより
         - 宵光のアトリエ
         - その他
     validations:
