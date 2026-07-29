@@ -3,6 +3,9 @@
 saiyu74が公開するiPhoneゲーム共通の公式サポートサイトです。
 
 - 共通トップ: <https://saiyu74.github.io/ios-games-support/>
+- 余白びより: <https://saiyu74.github.io/ios-games-support/yohakubiyori/>
+- 余白びより サポート: <https://saiyu74.github.io/ios-games-support/yohakubiyori/support.html>
+- 余白びより プライバシーポリシー: <https://saiyu74.github.io/ios-games-support/yohakubiyori/privacy.html>
 - 宵光のアトリエ: <https://saiyu74.github.io/ios-games-support/lumenatelier/>
 - 宵光のアトリエ サポート: <https://saiyu74.github.io/ios-games-support/lumenatelier/support.html>
 - 宵光のアトリエ プライバシーポリシー: <https://saiyu74.github.io/ios-games-support/lumenatelier/privacy.html>
