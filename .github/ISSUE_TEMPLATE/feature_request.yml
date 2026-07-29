@@ -15,6 +15,7 @@ body:
       options:
         - 余白びより
         - 宵光のアトリエ
+        - 星庭ヒモリ
         - その他
     validations:
       required: true

@@ -9,6 +9,9 @@ saiyu74が公開するiPhoneゲーム共通の公式サポートサイトです�
 - 宵光のアトリエ: <https://saiyu74.github.io/ios-games-support/lumenatelier/>
 - 宵光のアトリエ サポート: <https://saiyu74.github.io/ios-games-support/lumenatelier/support.html>
 - 宵光のアトリエ プライバシーポリシー: <https://saiyu74.github.io/ios-games-support/lumenatelier/privacy.html>
+- 星庭ヒモリ: <https://saiyu74.github.io/ios-games-support/hoshiniwa-himori/>
+- 星庭ヒモリ サポート: <https://saiyu74.github.io/ios-games-support/hoshiniwa-himori/support.html>
+- 星庭ヒモリ プライバシーポリシー: <https://saiyu74.github.io/ios-games-support/hoshiniwa-himori/privacy.html>
 
 ## 共通化方針
 
