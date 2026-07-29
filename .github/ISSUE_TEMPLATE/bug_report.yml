@@ -15,6 +15,7 @@ body:
       options:
         - 余白びより
         - 宵光のアトリエ
+        - まどろみ猫
         - その他
     validations:
       required: true
