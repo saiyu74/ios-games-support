@@ -15,11 +15,16 @@
   </header>
   <main id="main">
     <nav aria-label="パンくず"><a href="../">← ゲーム一覧へ戻る</a></nav>
+    <section class="card" aria-labelledby="about-heading">
+      <h2 id="about-heading">アプリについて</h2>
+      <p>{{APP_DESCRIPTION}}</p>
+    </section>
     <ul class="links" aria-label="{{APP_NAME}}公式情報">
-      <li><a href="support.html"><strong>サポート</strong></a></li>
-      <li><a href="privacy.html"><strong>プライバシーポリシー</strong></a></li>
-      <li><a href="content-rights.html"><strong>コンテンツ権利</strong></a></li>
+      <li><a href="support.html"><strong>サポート</strong><span>遊び方、よくある質問、不具合の連絡先</span></a></li>
+      <li><a href="privacy.html"><strong>プライバシーポリシー</strong><span>保存データと個人情報の取り扱い</span></a></li>
+      <li><a href="content-rights.html"><strong>コンテンツ権利</strong><span>アプリ内素材と第三者コンテンツについて</span></a></li>
     </ul>
   </main>
+  <footer><p>© {{YEAR}} {{COPYRIGHT_HOLDER}}. All rights reserved.</p></footer>
 </body>
 </html>

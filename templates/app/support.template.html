@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{APP_NAME}}の遊び方、よくある質問、サポート窓口">
+  <title>サポート | {{APP_NAME}}</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header>
+    <p class="eyebrow">Support</p>
+    <h1>サポート</h1>
+    <p class="subtitle">{{APP_NAME}} / {{APP_NAME_EN}}</p>
+  </header>
+  <main id="main">
+    <nav aria-label="パンくず"><a href="./">← {{APP_NAME}}へ戻る</a></nav>
+    <section class="card">
+      <h2>基本の遊び方</h2>
+      <ol>
+        <li>{{HOW_TO_PLAY_STEP_1}}</li>
+        <li>{{HOW_TO_PLAY_STEP_2}}</li>
+        <li>{{HOW_TO_PLAY_STEP_3}}</li>
+      </ol>
+    </section>
+    <section class="card">
+      <h2>よくある質問</h2>
+      <dl>
+        <dt>{{FAQ_QUESTION_1}}</dt>
+        <dd>{{FAQ_ANSWER_1}}</dd>
+        <dt>データを削除するには？</dt>
+        <dd>{{DATA_DELETION_ANSWER}}</dd>
+      </dl>
+    </section>
+    <section class="card">
+      <h2>お問い合わせ</h2>
+      <p>不具合やご要望は公開サポート窓口からお知らせください。個人情報やパスワードは記載しないでください。</p>
+      <p><a href="https://github.com/saiyu74/ios-games-support/issues/new/choose">GitHubのサポート窓口を開く</a></p>
+    </section>
+  </main>
+  <footer><p>© {{YEAR}} {{COPYRIGHT_HOLDER}}. All rights reserved.</p></footer>
+</body>
+</html>
