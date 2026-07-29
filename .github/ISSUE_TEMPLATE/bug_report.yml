@@ -1,0 +1,52 @@
+name: 不具合を報告
+description: iPhoneゲームで発生した不具合を報告します
+title: "[不具合] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ご報告ありがとうございます。Apple Account、パスワード、氏名などの個人情報は入力しないでください。
+  - type: dropdown
+    id: app
+    attributes:
+      label: 対象ゲーム
+      options:
+        - 宵光のアトリエ
+        - その他
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: アプリのバージョン
+      placeholder: 例：1.0 (1)
+    validations:
+      required: true
+  - type: input
+    id: ios-version
+    attributes:
+      label: iOSのバージョン
+      placeholder: 例：iOS 26.5
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 発生手順
+      description: どの画面で何をしたか、順番に記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待した動作
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 実際の動作
+    validations:
+      required: true

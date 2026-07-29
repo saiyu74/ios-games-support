@@ -1,0 +1,26 @@
+name: 改善を提案
+description: 新しい機能や使いやすさの改善を提案します
+title: "[提案] "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ご提案ありがとうございます。氏名や連絡先などの個人情報は入力しないでください。
+  - type: dropdown
+    id: app
+    attributes:
+      label: 対象ゲーム
+      options:
+        - 宵光のアトリエ
+        - その他
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 提案内容
+      description: どのような改善があると遊びやすくなるか記載してください。
+    validations:
+      required: true
