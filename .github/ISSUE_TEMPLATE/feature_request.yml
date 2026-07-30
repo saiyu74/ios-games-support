@@ -16,6 +16,7 @@ body:
         - 余白びより
         - 宵光のアトリエ
         - まどろみ猫
+        - 数紋
         - その他
     validations:
       required: true
