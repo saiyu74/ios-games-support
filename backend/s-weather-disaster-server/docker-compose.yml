@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sweather}
+      POSTGRES_USER: ${POSTGRES_USER:-sweather}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - sweather-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sweather} -d ${POSTGRES_DB:-sweather}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  sweather-postgres:

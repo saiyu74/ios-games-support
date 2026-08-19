@@ -1,0 +1,92 @@
+spring:
+  application:
+    name: s-weather-disaster-server
+  datasource:
+    url: ${SWEATHER_DB_URL:jdbc:postgresql://127.0.0.1:5432/sweather}
+    username: ${POSTGRES_USER:sweather}
+    password: ${POSTGRES_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 1
+      connection-timeout: 3000
+  flyway:
+    enabled: true
+    validate-migration-naming: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+    default-property-inclusion: non_null
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+
+server:
+  address: 127.0.0.1
+  port: 8080
+  shutdown: graceful
+  max-http-request-header-size: 32KB
+  tomcat:
+    max-http-form-post-size: 64KB
+
+management:
+  server:
+    address: 127.0.0.1
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        live:
+          include: livenessState
+        ready:
+          include: readinessState,db,clockIntegrity,apnsSender
+  health:
+    defaults:
+      enabled: true
+
+sweather:
+  security:
+    token-encryption-key-base64: ${SWEATHER_TOKEN_ENCRYPTION_KEY_BASE64:}
+    token-hash-key-base64: ${SWEATHER_TOKEN_HASH_KEY_BASE64:}
+    idempotency-key-base64: ${SWEATHER_IDEMPOTENCY_KEY_BASE64:}
+    cursor-key-base64: ${SWEATHER_CURSOR_KEY_BASE64:}
+    expected-bundle-id: ${SWEATHER_BUNDLE_ID:jp.saiyu.sweather}
+    expected-environment: ${SWEATHER_ENVIRONMENT:production}
+    development-proof: ${SWEATHER_DEVELOPMENT_PROOF:}
+  product-policy:
+    current-version: ${SWEATHER_PRODUCT_POLICY_VERSION:v1.development-placeholder}
+    supported-versions: ${SWEATHER_SUPPORTED_PRODUCT_POLICY_VERSIONS:v1.development-placeholder}
+    minimum-supported-app-version: ${SWEATHER_MINIMUM_APP_VERSION:3.1.0}
+  collector:
+    enabled: ${SWEATHER_COLLECTOR_ENABLED:false}
+    fixed-rate: 60s
+    connect-timeout: 5s
+    request-timeout: 15s
+    max-feed-bytes: 2097152
+    max-bulletin-bytes: 5242880
+    audit-delay: 6h
+    audit-batch-size: 25
+  apns:
+    enabled: ${SWEATHER_APNS_ENABLED:false}
+    team-id: ${SWEATHER_APNS_TEAM_ID:}
+    key-id: ${SWEATHER_APNS_KEY_ID:}
+    bundle-id: ${SWEATHER_APNS_BUNDLE_ID:jp.saiyu.sweather}
+    private-key-path: ${SWEATHER_APNS_PRIVATE_KEY_PATH:}
+    environment: ${SWEATHER_APNS_ENVIRONMENT:sandbox}
+    worker-count: 8
+    request-timeout: 15s
+  management:
+    clear-operator-public-key-base64: ${SWEATHER_CLEAR_OPERATOR_PUBLIC_KEY_BASE64:}
+    clear-approver-public-key-base64: ${SWEATHER_CLEAR_APPROVER_PUBLIC_KEY_BASE64:}
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%X{requestId:-}] %logger{36} - %msg%n"
+  level:
+    root: INFO
+    jp.saiyu.sweather: INFO

@@ -1,0 +1,26 @@
+[Unit]
+Description=S Weather disaster notification backend
+After=network-online.target postgresql.service time-sync.target
+Wants=network-online.target time-sync.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=sweather
+Group=sweather
+WorkingDirectory=/opt/sweather
+EnvironmentFile=/etc/sweather/sweather.env
+ExecStartPre=/opt/sweather/bin/require-time-synchronized.sh
+ExecStart=/usr/bin/java -Xms256m -Xmx1g -XX:MaxRAMPercentage=75 -jar /opt/sweather/s-weather-disaster-server.jar
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/sweather
+LimitNOFILE=65536
+TimeoutStopSec=40
+
+[Install]
+WantedBy=multi-user.target
